@@ -3,6 +3,15 @@
 This project follows [Semantic Versioning](https://semver.org/) loosely; tool signatures can change before 1.0.
 Historical entries below remain in German.
 
+## 0.37.2 – 2026-12-04
+
+- **Zustandsbeschreibung ist keine behauptete Änderung.** Der Chat-Hinweis „In diesem Durchgang wurde nichts
+  geändert“ kam auch bei Antworten wie „Die Waschmaschine ist aktuell eingeschaltet.“, also wenn das Modell nur den
+  Zustand beschreibt. Ein Treffer der Änderungs-Erkennung, der mit „ist/sind/is/are“ + höchstens zwei Wörtern +
+  „aktuell, gerade, noch, derzeit, momentan, bereits, schon, currently, still, already“ beginnt, zählt jetzt nicht
+  mehr (`claims_change()`, geprüft je Treffer). „jetzt“/„now“ fehlen absichtlich: „Die Lampe ist jetzt
+  eingeschaltet“ behauptet die Änderung. Zwölf Testfälle (deutsch und englisch) halten beide Seiten fest.
+
 ## 0.37.1 – 2026-11-24
 
 - **Unbekannter Raum: nicht in einem ähnlichen Raum handeln.** Im 9B-Messlauf schaltete das Modell auf „Mach das Licht

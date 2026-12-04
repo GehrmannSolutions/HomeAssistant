@@ -330,6 +330,27 @@ async def test_a_claimed_change_without_any_write_gets_a_note(language, marker):
     assert answer.startswith("Die mini-graph-card wurde erfolgreich entfernt.") and marker in answer
 
 
+# A state description ("ist aktuell eingeschaltet") is not a claimed change; "jetzt"/"now" stays a claim on purpose.
+@pytest.mark.parametrize("answer, claimed", [
+    ("Die Waschmaschine ist aktuell eingeschaltet.", False),
+    ("Die Steckdose ist gerade ausgeschaltet.", False),
+    ("Das Licht ist noch eingeschaltet.", False),
+    ("Der Schalter ist bereits eingeschaltet, ich musste nichts tun.", False),
+    ("The plug is currently switched on.", False),
+    ("The light is already turned off.", False),
+    ("Ich habe die Waschmaschine eingeschaltet.", True),
+    ("Die Lampe wurde gerade eingeschaltet.", True),
+    ("Die Lampe ist jetzt eingeschaltet.", True),
+    ("Ich habe das Licht ausgeschaltet, die Steckdose ist aktuell noch eingeschaltet.", True),
+    ("The light has been turned off.", True),
+    ("I have switched the plug.", True),
+])
+def test_a_state_description_is_not_a_claimed_change(answer, claimed):
+    from ha_safe_mcp.ollama_client import unconfirmed_claim_note
+    noted = unconfirmed_claim_note("Schalte die Waschmaschine ein.", answer)
+    assert (noted != answer) is claimed
+
+
 async def test_no_note_after_a_real_write_or_for_a_question():
     from ha_safe_mcp.ollama_client import WRITE_TOOLS, run_chat
     assert "ha_remove_hacs_repository" in WRITE_TOOLS

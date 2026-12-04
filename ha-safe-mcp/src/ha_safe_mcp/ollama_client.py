@@ -531,12 +531,23 @@ CLAIMED_CHANGE = re.compile(
     r"gespeichert|angelegt|erstellt|hinzugefügt|geändert|aktiviert|deaktiviert|gesetzt|eingestellt|removed|deleted|"
     r"uninstalled|installed|turned (?:on|off)|switched|saved|created|added|changed|enabled|disabled)\b",
     re.IGNORECASE)
+# "ist aktuell eingeschaltet" describes a state, it does not claim a change. "jetzt"/"now" are left out on purpose:
+# "Die Lampe ist jetzt eingeschaltet" after a request to switch it claims the change.
+STATE_DESCRIPTION = re.compile(
+    r"(?:ist|sind|is|are)\s+(?:\S+\s+){0,2}?(?:aktuell|gerade|noch|derzeit|momentan|bereits|schon|"
+    r"currently|still|already)\b", re.IGNORECASE)
+
+
+def claims_change(answer: str) -> bool:
+    # A CLAIMED_CHANGE hit that starts with a state description ("ist aktuell eingeschaltet") is not a claim.
+    # .match on each hit, not search on the whole answer: a state description elsewhere must not hide a claim.
+    return any(not STATE_DESCRIPTION.match(m.group()) for m in CLAIMED_CHANGE.finditer(answer))
 
 
 def unconfirmed_claim_note(prompt: str, answer: str) -> str:
     """Small models sometimes report an action that never ran. After a request for a change (not a question) with
     no successful write in this run, an answer that claims a change gets a visible note."""
-    if "?" in prompt or not ACTION_REQUEST.search(prompt) or not CLAIMED_CHANGE.search(answer):
+    if "?" in prompt or not ACTION_REQUEST.search(prompt) or not claims_change(answer):
         return answer
     return answer + "\n\n" + L("Note: nothing was changed in this run; the answer above is not confirmed by a tool.",
                                 "Hinweis: In diesem Durchgang wurde nichts geändert; die Antwort oben ist nicht "
