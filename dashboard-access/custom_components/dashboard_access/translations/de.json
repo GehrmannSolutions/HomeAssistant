@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dashboard-Zuordnung",
+        "description": "Lege pro Benutzer fest, welche Dashboards und Seiten er sieht. Solange du niemanden zuordnest, ändert sich nichts. Admins und der Besitzer sehen immer alles. Das ordnet, was angeboten wird, und ist keine Zugriffskontrolle für Entitäten: Jeder Benutzer kann weiterhin alle Entitäten lesen und schalten."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Die Dashboard-Zuordnung ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard-Zuordnung",
+        "description": "Wer sieht was (Admins und der Besitzer sehen immer alles):\n{overview}\n\nWähle einen Benutzer, um seine Dashboards zu ändern, oder **Speichern**, um fertig zu werden.",
+        "data": {
+          "enabled": "Aktiv",
+          "unassigned": "Benutzer ohne Zuordnung",
+          "unassigned_panels": "Dashboards für Benutzer ohne Zuordnung",
+          "edit_user": "Weiter mit"
+        },
+        "data_description": {
+          "enabled": "Aus = Home Assistant wie ohne diese Integration, die Zuordnungen bleiben gespeichert.",
+          "unassigned": "Was ein Benutzer sieht, bis du ihm Dashboards zuordnest, z. B. ein neues Konto.",
+          "unassigned_panels": "Nur bei „Nur diese Dashboards“.",
+          "edit_user": "Benutzer zum Bearbeiten wählen oder Speichern."
+        }
+      },
+      "assign": {
+        "title": "Dashboards für {user}",
+        "description": "Hake an, welche Dashboards und Seiten {user} sehen darf. Die anderen verschwinden aus der Seitenleiste, ihre Adresse führt zur Startseite und ihr Inhalt wird verweigert. Entitäten bleiben wie bisher nutzbar.",
+        "data": {
+          "restrict": "Diesem Benutzer Dashboards zuordnen",
+          "panels": "Sichtbare Dashboards und Seiten",
+          "start": "Startseite"
+        },
+        "data_description": {
+          "restrict": "Aus = für diesen Benutzer gilt die Regel für Benutzer ohne Zuordnung.",
+          "start": "Wird beim Speichern in sein Profil geschrieben; ohne Angabe gilt das erste sichtbare Dashboard, falls seine bisherige Startseite versteckt ist."
+        }
+      }
+    },
+    "error": {
+      "no_panels": "Wähle mindestens ein Dashboard.",
+      "start_not_visible": "Die Startseite muss eines der sichtbaren Dashboards sein."
+    }
+  },
+  "selector": {
+    "unassigned": {
+      "options": {
+        "all": "Alles sehen (wie Home Assistant)",
+        "limited": "Nur diese Dashboards"
+      }
+    },
+    "edit_user": {
+      "options": {
+        "__done__": "Speichern"
+      }
+    },
+    "start": {
+      "options": {
+        "__none__": "Eigene Wahl des Benutzers behalten",
+        "lovelace": "Übersicht (Standard-Dashboard)",
+        "home": "Home",
+        "history": "Verlauf",
+        "logbook": "Aktivität (Logbuch)",
+        "map": "Karte",
+        "energy": "Energie",
+        "calendar": "Kalender",
+        "todo": "To-do-Listen",
+        "media-browser": "Medien",
+        "light": "Lichter",
+        "security": "Sicherheit",
+        "climate": "Klima",
+        "maintenance": "Wartung"
+      }
+    },
+    "panels": {
+      "options": {
+        "lovelace": "Übersicht (Standard-Dashboard)",
+        "home": "Home",
+        "history": "Verlauf",
+        "logbook": "Aktivität (Logbuch)",
+        "map": "Karte",
+        "energy": "Energie",
+        "calendar": "Kalender",
+        "todo": "To-do-Listen",
+        "media-browser": "Medien",
+        "light": "Lichter",
+        "security": "Sicherheit",
+        "climate": "Klima",
+        "maintenance": "Wartung"
+      }
+    }
+  }
+}

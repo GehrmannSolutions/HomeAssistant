@@ -10,6 +10,14 @@ without handing it the keys:
 | [**ha-safe-mcp**](ha-safe-mcp/) | A self-hosted, safety-first [MCP](https://modelcontextprotocol.io/) server for Home Assistant with 161 tools, plus a local web UI with a chat for Ollama models. Every write needs your approval, is read back and lands in a change journal you can undo. | [Feature guide](ha-safe-mcp/docs/FEATURES.md) · [Install](ha-safe-mcp/docs/INSTALL.md) · [User guide](ha-safe-mcp/docs/USER_GUIDE.md) · [Technical docs](ha-safe-mcp/docs/TECHNICAL.md) · [Tool reference](ha-safe-mcp/docs/TOOLS.md) |
 | [**ha-diorama**](ha-diorama/) | A copy of the MIT-licensed 3D card [CarlesRojas/ha-diorama](https://github.com/CarlesRojas/ha-diorama) with our additions: real walls (full or half height, near walls cut away), room import from a plan picture, and check tools. Offered upstream. | [Our additions](ha-diorama/hestia/README.md) · [Upstream](ha-diorama/UPSTREAM.md) · [Card docs](ha-diorama/README.md) |
 
+## Home Assistant integrations
+
+Custom integrations, independent of the projects above.
+
+| Integration | What it does | Start here |
+|---|---|---|
+| [**Dashboard Access**](dashboard-access/) | Decide per user which dashboards and panels they see: sidebar, direct URL, dashboard content refused on the server, start page per user. Admins always see everything. It sorts what people are offered, it is not an access control for entities. | [README](dashboard-access/README.md) |
+
 ## Home Assistant packages
 
 Ready-to-use YAML packages for Home Assistant, independent of the projects above.

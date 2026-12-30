@@ -10,6 +10,14 @@ Home-Assistant-Zuhauses hilft, ohne dass man ihm die Schlüssel übergibt:
 | [**ha-safe-mcp**](ha-safe-mcp/) | Ein selbst gehosteter [MCP](https://modelcontextprotocol.io/)-Server für Home Assistant mit Sicherheit an erster Stelle: 161 Werkzeuge, dazu eine lokale Weboberfläche mit Chat für Ollama-Modelle. Jede Änderung braucht deine Freigabe, wird zurückgelesen und landet in einem Änderungsjournal, aus dem du sie rückgängig machen kannst. | [Funktionsübersicht](ha-safe-mcp/docs/FEATURES.de.md) · [Installation](ha-safe-mcp/docs/INSTALL.de.md) · [Bedienungsanleitung](ha-safe-mcp/docs/USER_GUIDE.de.md) · [Technische Doku](ha-safe-mcp/docs/TECHNICAL.de.md) · [Werkzeug-Referenz (englisch)](ha-safe-mcp/docs/TOOLS.md) |
 | [**ha-diorama**](ha-diorama/) | Eine Kopie der MIT-lizenzierten 3D-Karte [CarlesRojas/ha-diorama](https://github.com/CarlesRojas/ha-diorama) mit unseren Ergänzungen: echte Wände (volle oder halbe Höhe, vordere Wände ausgeblendet), Räume aus einem Grundrissbild übernehmen und Prüfwerkzeuge. Dem Original als Beitrag angeboten. | [Unsere Ergänzungen](ha-diorama/hestia/README.md) · [Original](ha-diorama/UPSTREAM.md) · [Doku der Karte](ha-diorama/README.md) |
 
+## Home-Assistant-Integrationen
+
+Custom Integrations, unabhängig von den Projekten oben.
+
+| Integration | Was sie macht | Einstieg |
+|---|---|---|
+| [**Dashboard-Zuordnung**](dashboard-access/) | Pro Benutzer festlegen, welche Dashboards und Seiten er sieht: Seitenleiste, direkte Adresse, Inhalt auf dem Server verweigert, Startseite pro Benutzer. Admins sehen immer alles. Sie ordnet, was angeboten wird, und ist keine Zugriffskontrolle für Entitäten. | [Anleitung](dashboard-access/README.de.md) |
+
 ## Home-Assistant-Pakete
 
 Fertige YAML-Pakete für Home Assistant, unabhängig von den Projekten oben.

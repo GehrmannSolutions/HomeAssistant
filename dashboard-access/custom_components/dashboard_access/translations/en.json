@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dashboard Access",
+        "description": "Decide per user which dashboards and panels they see. Until you assign a user, nothing changes. Admins and the owner always see everything. This sorts what people are offered, it is not an access control for entities: every user can still read and control every entity."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Dashboard Access is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard Access",
+        "description": "Who sees what (admins and the owner always see everything):\n{overview}\n\nPick a user to change their dashboards, or **Save** to finish.",
+        "data": {
+          "enabled": "Active",
+          "unassigned": "Users without an assignment",
+          "unassigned_panels": "Dashboards for users without an assignment",
+          "edit_user": "Next"
+        },
+        "data_description": {
+          "enabled": "Off = Home Assistant's own behaviour, the assignments are kept.",
+          "unassigned": "What a user sees until you assign dashboards to them, e.g. a new account.",
+          "unassigned_panels": "Only used with \"Only these dashboards\".",
+          "edit_user": "Choose a user to edit, or Save."
+        }
+      },
+      "assign": {
+        "title": "Dashboards for {user}",
+        "description": "Tick the dashboards and panels {user} may see. Others disappear from the sidebar, their URL leads to the start page and their content is refused. Entities stay usable as before.",
+        "data": {
+          "restrict": "Assign dashboards to this user",
+          "panels": "Visible dashboards and panels",
+          "start": "Start page"
+        },
+        "data_description": {
+          "restrict": "Off = this user follows the rule for users without an assignment.",
+          "start": "Written to the user's profile when you save; without one, the first visible dashboard is used if the current start page is hidden."
+        }
+      }
+    },
+    "error": {
+      "no_panels": "Choose at least one dashboard.",
+      "start_not_visible": "The start page must be one of the visible dashboards."
+    }
+  },
+  "selector": {
+    "unassigned": {
+      "options": {
+        "all": "See everything (Home Assistant default)",
+        "limited": "Only these dashboards"
+      }
+    },
+    "edit_user": {
+      "options": {
+        "__done__": "Save"
+      }
+    },
+    "start": {
+      "options": {
+        "__none__": "Keep the user's own choice",
+        "lovelace": "Overview (default dashboard)",
+        "home": "Home",
+        "history": "History",
+        "logbook": "Logbook",
+        "map": "Map",
+        "energy": "Energy",
+        "calendar": "Calendar",
+        "todo": "To-do lists",
+        "media-browser": "Media",
+        "light": "Lights",
+        "security": "Security",
+        "climate": "Climate",
+        "maintenance": "Maintenance"
+      }
+    },
+    "panels": {
+      "options": {
+        "lovelace": "Overview (default dashboard)",
+        "home": "Home",
+        "history": "History",
+        "logbook": "Logbook",
+        "map": "Map",
+        "energy": "Energy",
+        "calendar": "Calendar",
+        "todo": "To-do lists",
+        "media-browser": "Media",
+        "light": "Lights",
+        "security": "Security",
+        "climate": "Climate",
+        "maintenance": "Maintenance"
+      }
+    }
+  }
+}
