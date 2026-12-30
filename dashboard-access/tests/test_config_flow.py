@@ -60,7 +60,7 @@ async def test_options_flow_assign_and_save(ha: HomeAssistant, make_user) -> Non
     result = await ha.config_entries.options.async_configure(
         result["flow_id"], {"restrict": True, "panels": ["dash-a", "history"], "start": "dash-a"})
     assert result["step_id"] == "init"
-    assert "Kid: DASH-A, history · Start: DASH-A" in result["description_placeholders"]["overview"]
+    assert "Kid: DASH-A, History · Start: DASH-A" in result["description_placeholders"]["overview"]
 
     result = await ha.config_entries.options.async_configure(result["flow_id"], _init_input("__done__"))
     assert result["type"] is FlowResultType.CREATE_ENTRY

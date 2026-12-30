@@ -9,6 +9,7 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.selector import (
     BooleanSelector,
     SelectOptionDict,
@@ -161,7 +162,7 @@ class DashboardAccessOptionsFlow(OptionsFlow):
             step_id="init",
             data_schema=schema,
             errors=errors,
-            description_placeholders={"overview": self._overview(users, panels)},
+            description_placeholders={"overview": self._overview(users, await self._titles(panels))},
         )
 
     async def async_step_assign(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -220,11 +221,23 @@ class DashboardAccessOptionsFlow(OptionsFlow):
             description_placeholders={"user": users.get(user_id, user_id)},
         )
 
-    def _overview(self, users: dict[str, str], panels: dict[str, str]) -> str:
+    async def _titles(self, panels: dict[str, str]) -> dict[str, str]:
+        """Readable title per panel: our translation for built-in panels (e.g. "Kalender"), else the label."""
+        try:
+            translations = await async_get_translations(
+                self.hass, self.hass.config.language, "selector", {DOMAIN}
+            )
+        except Exception:  # noqa: BLE001 - only cosmetic
+            translations = {}
+        prefix = f"component.{DOMAIN}.selector.{CONF_PANELS}.options."
+        return {
+            key: translations.get(prefix + key) or label.rsplit(" (", 1)[0] for key, label in panels.items()
+        }
+
+    def _overview(self, users: dict[str, str], titles: dict[str, str]) -> str:
         """Short text table: who sees what (dashboard titles, start page marked)."""
         opts = self._opts()
         assigned = opts.get(CONF_USERS) or {}
-        titles = {key: label.rsplit(" (", 1)[0] for key, label in panels.items()}
         lines = []
         for uid, name in users.items():
             cfg = assigned.get(uid)

@@ -2,6 +2,11 @@
 
 Dashboard Access (`dashboard_access`). Entries in German, like the other changelogs of this repository.
 
+## 0.1.1 – 2026-12-30
+
+- **Anzeige:** Die Übersicht in den Optionen zeigt eingebaute Seiten mit ihrem übersetzten Namen („Kalender“,
+  „Medien“) statt des internen Schlüssels (`calendar`, `media_browser`). Keine Änderung an der Zuordnung.
+
 ## 0.1.0 – 2026-12-30
 
 - **Neu:** Pro Benutzer festlegen, welche Dashboards und Seiten (auch Verlauf, Aktivität, Karte, Energie …) er sieht.
